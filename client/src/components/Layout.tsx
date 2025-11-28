@@ -1,11 +1,9 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, Download } from "lucide-react";
+import { Menu, X, Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 import { useState } from "react";
 import logoImage from "@assets/generated_images/retro_superhero_bee_logo.png";
-import { downloadTheme } from "@/lib/downloadTheme";
-import { useToast } from "@/hooks/use-toast";
 
 const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
   const [location] = useLocation();
@@ -29,28 +27,6 @@ const NavLink = ({ href, children }: { href: string; children: React.ReactNode }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { toast } = useToast();
-
-  const handleDownload = async () => {
-    try {
-      toast({
-        title: "Preparing Download...",
-        description: "Packaging your theme assets. Please wait.",
-      });
-      await downloadTheme();
-      toast({
-        title: "Download Started!",
-        description: "Your WordPress theme package is ready.",
-        className: "bg-primary text-black border-4 border-black font-bold"
-      });
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Could not generate theme package.",
-        variant: "destructive"
-      });
-    }
-  };
 
   return (
     <div className="min-h-screen flex flex-col bg-background font-body overflow-x-hidden">
@@ -60,9 +36,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-2"><Phone size={16} /> (555) BUZZ-NOW</span>
             <span className="flex items-center gap-2 hidden sm:flex"><Mail size={16} /> hero@thebuzzbuilders.com</span>
-            <button onClick={handleDownload} className="flex items-center gap-2 ml-4 hover:underline decoration-2">
-               <Download size={16} /> Download Theme
-            </button>
           </div>
           <div className="flex gap-4">
              <Facebook size={18} className="hover:scale-110 transition-transform cursor-pointer" />
